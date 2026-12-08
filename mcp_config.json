@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "igs-stage": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/server/index.mjs",
+        "--data-dir",
+        "${PLUGIN_DATA}",
+        "--port",
+        "17420"
+      ]
+    }
+  }
+}

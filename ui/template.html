@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" data-paper="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGS 舞台</title>
+  <style>
+/*__INLINE_CSS__*/
+  </style>
+</head>
+<body>
+  <div id="root" class="issue">
+    <!-- Editorial Masthead -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <span class="brand-mark">IGS</span>
+        <span class="issue-no" id="issue-no">第00楼</span>
+      </div>
+      <div class="masthead-right">
+        <span id="stage-status" class="status-text off"><i class="status-dot"></i><em id="stage-status-label">未连接</em></span>
+        <button id="btn-paper-toggle" class="ink-link" type="button" title="切换浅纸 / 暗刊">暗刊</button>
+      </div>
+    </header>
+
+    <!-- Active Stage Cover & Primary Launch -->
+    <section class="cover-card">
+      <div class="cover-head">
+        <h1 id="save-title" class="save-title">默认舞台</h1>
+        <span id="stat-hero" class="hero-tag" hidden></span>
+      </div>
+      <div class="launch-row">
+        <button id="btn-open-embedded" class="menu-primary" type="button">
+          <span class="menu-primary-cn">内置舞台</span>
+          <span class="menu-primary-arrow" aria-hidden="true">→</span>
+        </button>
+        <button id="btn-open-browser" class="menu-secondary" type="button">外部浏览器</button>
+      </div>
+    </section>
+
+    <!-- Core Feature: Conversation / Save Directory -->
+    <section class="index-section">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-title">选择对话</span>
+          <span id="save-count" class="section-num">01</span>
+        </div>
+        <button id="btn-new-save" class="ink-link" type="button">+ 新建</button>
+      </div>
+      <form id="new-save-form" class="new-save-row" hidden>
+        <input id="new-save-input" class="new-save-input" type="text" maxlength="48" placeholder="输入新对话名称" autocomplete="off" />
+        <button class="act-link spot" type="submit">创建</button>
+        <button id="btn-cancel-new" class="act-link" type="button">取消</button>
+      </form>
+      <div id="save-list" class="save-list" role="listbox" aria-label="选择对话"></div>
+    </section>
+
+    <!-- Pending Outgoing Queue (hidden when empty) -->
+    <section id="pending-section" class="index-section" hidden>
+      <div class="section-head">
+        <span class="section-title">待发消息</span>
+        <span id="pending-count" class="section-num">00</span>
+      </div>
+      <div id="pending-list" class="pending-list"></div>
+    </section>
+
+    <!-- Minimal Utility Row -->
+    <footer class="util-bar">
+      <button id="btn-toggle-auto" class="util-btn" type="button">
+        <span>自动发进对话</span>
+        <span id="auto-state" class="util-pill is-on">开</span>
+      </button>
+      <button id="btn-copy-url" class="util-btn" type="button">复制地址</button>
+    </footer>
+  </div>
+
+  <!-- Embedded In-App IGS Stage View (Direct MCP tunnel, zero mixed-content/CSP blank screen) -->
+  <div id="embedded-stage" class="embedded-stage" hidden>
+    <div class="embedded-bar">
+      <button id="btn-exit-embedded" class="ink-link" type="button">‹ 返回</button>
+      <span id="embedded-title" class="embedded-title">IGS 舞台</span>
+      <button id="btn-embedded-ext" class="ink-link" type="button">外部打开</button>
+    </div>
+    <div id="mcp-stage" class="mcp-stage">
+      <div class="mcp-subbar">
+        <span id="mcp-scene" class="mcp-scene"></span>
+        <div class="mcp-nav">
+          <button id="mcp-prev" class="ink-link" type="button">‹</button>
+          <span id="mcp-floor" class="mcp-floor">0 / 0</span>
+          <button id="mcp-next" class="ink-link" type="button">›</button>
+        </div>
+      </div>
+      <div id="mcp-body" class="mcp-body"></div>
+      <form id="mcp-composer" class="mcp-composer">
+        <input id="mcp-input" class="mcp-input" type="text" placeholder="输入行动或台词…" autocomplete="off" />
+        <button id="mcp-send" class="mcp-send" type="submit">发送</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden SillyTavern DOM skeleton for real IGS engine inside MCP App -->
+  <div class="st-hidden-host" aria-hidden="true">
+    <div id="chat"></div>
+    <form id="send_form">
+      <textarea id="send_textarea"></textarea>
+      <button id="send_but" type="button">Send</button>
+      <button id="mes_stop" type="button" hidden style="display:none">Stop</button>
+    </form>
+    <div id="extensionsMenu"></div>
+    <div id="extensions_settings2"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module">
+/*__INLINE_JS__*/
+  </script>
+</body>
+</html>

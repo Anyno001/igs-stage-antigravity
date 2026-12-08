@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Flat geometric 16:9 stage frame corners (no gradients, no gloss, no shadows) -->
+  <path d="M8 24V15H20" stroke="#15AABF" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M56 24V15H44" stroke="#15AABF" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M8 40V49H20" stroke="#15AABF" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M56 40V49H44" stroke="#15AABF" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Flat geometric four-point stage focus star -->
+  <path d="M32 20L35.2 28.8L44 32L35.2 35.2L32 44L28.8 35.2L20 32L28.8 28.8L32 20Z" fill="#20C997"/>
+</svg>

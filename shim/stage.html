@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>IGS 演出舞台 · 反重力跑团</title>
+  <link rel="stylesheet" href="/dist/igs.bundle.css" />
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf8f4;
+      --paper-alt: #f2efe9;
+      --ink: #1a1b1e;
+      --ink-mid: #46484e;
+      --ink-muted: #7c7f87;
+      --rule: rgba(26, 27, 30, 0.12);
+      --rule-soft: rgba(26, 27, 30, 0.07);
+      --spot: #1a1b1e;
+      --spot-ink: #faf8f4;
+      --ok: #4d7c63;
+      --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+      --sans: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --en: Georgia, "Times New Roman", serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --paper: #111216;
+        --paper-alt: #181a20;
+        --ink: #f4f2ee;
+        --ink-mid: #c6c8ce;
+        --ink-muted: #848892;
+        --rule: rgba(244, 242, 238, 0.13);
+        --rule-soft: rgba(244, 242, 238, 0.07);
+        --spot: #f4f2ee;
+        --spot-ink: #111216;
+        --ok: #6bbf92;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow: hidden;
+    }
+    .host-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .host-card {
+      width: min(600px, 100%);
+      padding: 26px 28px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+    .host-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .host-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .host-title {
+      font-family: var(--en);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+    .host-sub {
+      font-family: var(--en);
+      font-style: italic;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--ink-muted);
+    }
+    .host-badge {
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .host-badge.ok { color: var(--ok); }
+    .host-badge.warn { color: var(--spot); }
+    .host-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+    .host-status {
+      font-family: var(--serif);
+      font-size: 12.5px;
+      color: #c94a4a;
+      margin-bottom: 14px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .host-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .host-select {
+      flex: 1;
+      min-width: 160px;
+      background: transparent;
+      color: var(--ink);
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      padding: 7px 2px;
+      font-family: var(--serif);
+      font-size: 14px;
+    }
+    .host-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 6px;
+      font-family: var(--serif);
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+    }
+    .host-btn:hover {
+      border-bottom-color: var(--ink);
+    }
+    .host-btn.primary {
+      background: var(--spot);
+      color: var(--spot-ink);
+      padding: 8px 16px;
+      border-bottom: none;
+    }
+    .host-btn.primary:hover { opacity: 0.9; }
+    .host-floors-wrap {
+      margin-top: 12px;
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+    }
+    .host-floors-title {
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .host-floors {
+      display: flex;
+      flex-direction: column;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .host-floor-item {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule-soft);
+      padding: 8px 4px;
+      color: var(--ink);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .host-floor-item:hover {
+      background: var(--paper-alt);
+    }
+    .hf-id {
+      font-family: var(--en);
+      font-size: 11px;
+      color: var(--spot);
+      flex-shrink: 0;
+    }
+    .hf-who {
+      font-family: var(--serif);
+      font-size: 12px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .hf-txt {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink-muted);
+    }
+    .host-floor-empty {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .host-tip {
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin-top: 14px;
+    }
+    /* Hidden SillyTavern-compatible DOM skeleton */
+    .st-hidden-host {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 600px;
+      height: 400px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #igs-bridge-toasts {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 2147483640;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .igs-btoast {
+      min-width: 210px;
+      max-width: 340px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .igs-btoast-title { font-weight: 600; margin-bottom: 2px; font-size: 11.5px; opacity: 0.85; }
+    .igs-btoast.fade-out { opacity: 0; transform: translateY(-6px); }
+  </style>
+  <script>
+    /*__IGS_BRIDGE_BOOT__*/
+  </script>
+</head>
+<body>
+  <div class="host-shell">
+    <div class="host-card">
+      <div class="host-header">
+        <div class="host-brand">
+          <span class="host-title">IGS</span>
+        </div>
+        <span id="host-conn-badge" class="host-badge warn">连接中…</span>
+      </div>
+      <div id="host-meta" class="host-meta"></div>
+      <div id="host-engine-status" class="host-status" hidden></div>
+
+      <div class="host-row">
+        <select id="host-save-select" class="host-select" title="切换对话"></select>
+        <button id="host-open-title" class="host-btn primary">开场白主界面</button>
+        <button id="host-open-stage" class="host-btn">直达最新楼</button>
+        <button id="host-open-settings" class="host-btn">设置</button>
+      </div>
+
+      <div id="host-floors-wrap" class="host-floors-wrap" hidden>
+        <div class="host-floors-title">楼层目录</div>
+        <div id="host-floors" class="host-floors"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SillyTavern DOM compatibility skeleton -->
+  <div class="st-hidden-host" aria-hidden="true">
+    <div id="chat"></div>
+    <form id="send_form">
+      <textarea id="send_textarea"></textarea>
+      <button id="send_but" type="button">Send</button>
+      <button id="mes_stop" type="button" hidden style="display:none">Stop</button>
+    </form>
+    <div id="extensionsMenu"></div>
+    <div id="extensions_settings2"></div>
+  </div>
+
+  <script src="/shim/tavern-shim.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.__IGS_TAVERN_SHIM__) {
+        window.__IGS_TAVERN_SHIM__.initAndLoadIgs();
+      }
+    });
+  </script>
+</body>
+</html>

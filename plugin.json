@@ -1,0 +1,12 @@
+{
+  "name": "igs-stage",
+  "displayName": "IGS 演出舞台",
+  "version": "1.0.0",
+  "description": "将本地 Immersive Galgame System (IGS) 完整 16:9 舞台桥接到反重力跑团：固定端口本地宿主页、酒馆文件/图片持久化、实时双向联动与动态语法回流。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 IGS 演出舞台联机桥",
+    "在浏览器打开 IGS 全屏舞台",
+    "开启 IGS 舞台模式并推进一轮测试演出"
+  ]
+}
